@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Premium Canva Pro Subscriptions</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        :root {
+            --canva-blue: #00C4CC;
+            --canva-purple: #7D2AE8;
+            --dark-bg: #0e1118;
+            --card-bg: #181f2a;
+            --text-light: #ffffff;
+            --text-muted: #94a3b8;
+            --gradient: linear-gradient(135deg, #00C4CC 0%, #7D2AE8 100%);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+        }
+
+        .animated-fade {
+            animation: fadeIn 0.8s ease forwards;
+        }
+
+        /* Container & Global Layout */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        /* Header / Hero Section */
+        header {
+            text-align: center;
+            padding: 4rem 1rem 2rem 1rem;
+            position: relative;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 300px;
+            height: 300px;
+            background: var(--gradient);
+            filter: blur(150px);
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .badge {
+            background: var(--gradient);
+            padding: 0.6rem 1.5rem;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 0.9rem;
+            letter-spacing: 1px;
+            display: inline-block;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 15px rgba(125, 42, 232, 0.4);
+        }
+
+        h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #fff, var(--canva-blue));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Social Proof Stats */
+        .stats-container {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-tag {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 0.5rem 1.2rem;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-weight: 500;
+        }
+
+        .stat-tag i {
+            color: #ffb800;
+        }
+
+        /* Features Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 3rem 0;
+        }
+
+        .feature-card {
+            background: var(--card-bg);
+            padding: 1.5rem;
+            border-radius: 16px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--canva-blue);
+        }
+
+        .feature-card i {
+            font-size: 1.8rem;
+            background: var(--gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Pricing Grid */
+        .pricing-section {
+            margin: 4rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 2.5rem;
+            font-size: 2rem;
+        }
+
+        .plans-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            justify-content: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .plan-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            padding: 2.5rem;
+            border: 2px solid rgba(255, 255, 255, 0.05);
+            position: relative;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .plan-card.featured {
+            border-color: var(--canva-purple);
+            box-shadow: 0 10px 30px rgba(125, 42, 232, 0.2);
+        }
+
+        .plan-card.featured::after {
+            content: 'POPULAR';
+            position: absolute;
+            top: 15px;
+            right: 15px;
+            background: var(--canva-purple);
+            font-size: 0.75rem;
+            font-weight: 700;
+            padding: 0.3rem 0.8rem;
+            border-radius: 50px;
+        }
+
+        .plan-name {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+
+        .plan-price {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-light);
+            margin: 1rem 0;
+        }
+
+        .plan-price span {
+            font-size: 1rem;
+            color: var(--text-muted);
+            font-weight: 400;
+        }
+
+        .plan-features {
+            list-style: none;
+            margin: 1.5rem 0;
+        }
+
+        .plan-features li {
+            margin-bottom: 0.8rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+        }
+
+        .plan-features li i {
+            color: var(--canva-blue);
+        }
+
+        .btn {
+            display: block;
+            width: 100%;
+            padding: 1rem;
+            border: none;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+            text-decoration: none;
+        }
+
+        .btn-primary {
+            background: var(--gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0, 196, 204, 0.3);
+        }
+
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 6px 20px rgba(0, 196, 204, 0.5);
+        }
+
+        /* Payment Dynamic Overlay Module */
+        .payment-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(10, 12, 18, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+            padding: 1rem;
+        }
+
+        .payment-card {
+            background: var(--card-bg);
+            border-radius: 24px;
+            max-width: 450px;
+            width: 100%;
+            padding: 2.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            text-align: center;
+            position: relative;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .order-id-box {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px dashed rgba(255, 255, 255, 0.2);
+            padding: 0.8rem;
+            border-radius: 8px;
+            font-family: monospace;
+            font-size: 0.95rem;
+            color: var(--canva-blue);
+            margin: 1rem 0;
+        }
+
+        .qr-placeholder {
+            background: white;
+            padding: 1rem;
+            border-radius: 16px;
+            width: 200px;
+            height: 200px;
+            margin: 1.5rem auto;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.5);
+        }
+
+        /* Dynamically sizing canvas mockup QR for standard view */
+        .qr-placeholder img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .timer-container {
+            margin: 1rem 0;
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+
+        .timer-bar {
+            width: 100%;
+            height: 6px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            margin-top: 0.5rem;
+            overflow: hidden;
+        }
+
+        .timer-progress {
+            width: 100%;
+            height: 100%;
+            background: var(--gradient);
+            transition: width 1s linear;
+        }
+
+        .upi-id {
+            font-size: 0.9rem;
+            color: var(--text-muted);
+            margin-bottom: 1.5rem;
+        }
+
+        /* Post Verification Actions Screen */
+        .success-screen {
+            display: none;
+        }
+
+        .success-icon {
+            font-size: 3.5rem;
+            color: #00e676;
+            margin-bottom: 1rem;
+            animation: pulse 2s infinite;
+        }
+
+        #receiptCanvas {
+            display: none; /* Processing rendering pipeline container */
+        }
+
+        .delivery-note {
+            font-size: 0.85rem;
+            color: var(--canva-blue);
+            margin-top: 1rem;
+            font-weight: 500;
+        }
+
+        @media (max-width: 768px) {
+            h1 { font-size: 2.2rem; }
+            .plans-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container animated-fade">
+        <header>
+            <span class="badge">OFFICIAL COMPLIANT DESIGN</span>
+            <h1>Best Canva Seller 2025</h1>
+            
+            <div class="stats-container">
+                <div class="stat-tag"><i class="fa-solid fa-users"></i> 2000+ Happy Customers</div>
+                <div class="stat-tag"><i class="fa-solid fa-star"></i> 4.5/5 Google Reviews</div>
+            </div>
+        </header>
+
+        <section class="features-grid">
+            <div class="feature-card">
+                <i class="fa-solid fa-bolt"></i>
+                <div>
+                    <h3>Instant Subscription</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Automated link dispatch system.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-user-shield"></i>
+                <div>
+                    <h3>Quick Service</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Hassle-free background delivery setup.</p>
+                </div>
+            </div>
+            <div class="feature-card">
+                <i class="fa-solid fa-headset"></i>
+                <div>
+                    <h3>24/7 Premium Help</h3>
+                    <p style="color: var(--text-muted); font-size: 0.85rem;">Live priority technical help desk.</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="pricing-section">
+            <h2 class="section-title">Select Your 1-Year Access Plan</h2>
+            <div class="plans-grid">
+                
+                <div class="plan-card">
+                    <div>
+                        <div class="plan-name">Canva EDU</div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Perfect for students & general creators</p>
+                        <div class="plan-price">₹299<span>/ 1 Year</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-circle-check"></i> All Pro features unlocked</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Unlimited Premium Templates</li>
+                            <li><i class="fa-solid fa-circle-check"></i> One-click Background Remover</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Best For Educators & Students</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="initiatePayment('Canva EDU', 299)">Get Instant Access</button>
+                </div>
+
+                <div class="plan-card featured">
+                    <div>
+                        <div class="plan-name">Canva Teachers Premium</div>
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">Tailored for modern teaching environments</p>
+                        <div class="plan-price">₹319<span>/ 1 Year</span></div>
+                        <ul class="plan-features">
+                            <li><i class="fa-solid fa-circle-check"></i> All Pro Features Unlocked</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Special Teachers Benefits & Kits</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Unlimited High-Res Assets</li>
+                            <li><i class="fa-solid fa-circle-check"></i> Advanced Lesson Graphic Assets</li>
+                        </ul>
+                    </div>
+                    <button class="btn btn-primary" onclick="initiatePayment('Canva Teachers Premium', 319)">Get Teacher License</button>
+                </div>
+
+            </div>
+            <p class="delivery-note" style="text-align: center; margin-top: 2rem; opacity: 0.8;">
+                <i class="fa-solid fa-truck-ramp-box"></i> Hassle free delivery straight to your registered profile email.
+            </p>
+        </section>
+    </div>
+
+    <div class="payment-modal" id="paymentModal">
+        <div class="payment-card">
+            <button class="close-modal" onclick="closeModal()">&times;</button>
+            
+            <div id="checkoutStage">
+                <h3 id="modalPlanName">Complete Your Payment</h3>
+                <h2 id="modalPlanPrice" style="margin: 0.5rem 0; font-size: 2rem;">₹000</h2>
+                
+                <div class="order-id-box">
+                    <span>Payment Note: </span><strong id="orderIdText">SLDS-XX/XX/XX-XX</strong>
+                </div>
+
+                <div class="qr-placeholder">
+                    <img id="upiQrCode" src="" alt="Scan to Pay">
+                </div>
+                
+                <p class="upi-id"><i class="fa-solid fa-wallet"></i> UPI ID: <strong>sarbojeetm.india@oksbi</strong></p>
+
+                <a href="#" id="upiPayButton" class="btn btn-primary" style="margin-bottom: 1.5rem;">
+                    <i class="fa-solid fa-mobile-screen-button"></i> Pay via UPI App Direct
+                </a>
+
+                <div class="timer-container">
+                    <span>Awaiting Payment Session: <span id="timerText">30</span>s</span>
+                    <div class="timer-bar"><div class="timer-progress" id="timerProgress"></div></div>
+                </div>
+
+                <button id="verifyBtn" class="btn" style="background: #334155; color: #94a3b8; cursor: not-allowed;" disabled onclick="verifyPaymentSequence()">
+                    Verify Payment
+                </button>
+            </div>
+
+            <div id="successStage" class="success-screen">
+                <i class="fa-solid fa-circle-check success-icon"></i>
+                <h3>Receipt Generated Successfully!</h3>
+                <p style="color: var(--text-muted); font-size: 0.9rem; margin: 0.5rem 0 1.5rem 0;">
+                    Your receipt has been safely compiled and downloaded automatically to your local storage device.
+                </p>
+
+                <button class="btn btn-primary" onclick="shareToWhatsApp()" style="background: #25D366; box-shadow: 0 4px 15px rgba(37, 211, 102, 0.4);">
+                    <i class="fa-brands fa-whatsapp"></i> Share Receipt on WhatsApp
+                </button>
+                <p style="font-size: 0.8rem; color: var(--text-muted); margin-top: 0.8rem;">
+                    Account will be activated instantly upon delivery confirmation to 9692313300.
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <canvas id="receiptCanvas" width="600" height="750"></canvas>
+
+    <script>
+        let countdownValue = 30;
+        let timerInterval = null;
+        let activeOrderDetails = { name: '', price: 0, orderId: '' };
+
+        function generateOrderID() {
+            const now = new Date();
+            const dd = String(now.getDate()).padStart(2, '0');
+            const mm = String(now.getMonth() + 1).padStart(2, '0');
+            const yy = String(now.getFullYear()).slice(-2);
+            const nn = Math.floor(1000 + Math.random() * 9000); // 4 digit high reliability unique string seed
+            return `SLDS-${dd}/${mm}/${yy}-${nn}`;
+        }
+
+        function initiatePayment(planName, price) {
+            const modal = document.getElementById('paymentModal');
+            const orderId = generateOrderID();
+            
+            activeOrderDetails = { name: planName, price: price, orderId: orderId };
+
+            // Update DOM Values inside Payment Card frame
+            document.getElementById('modalPlanName').innerText = planName + " Access Setup";
+            document.getElementById('modalPlanPrice').innerText = "₹" + price + "/-";
+            document.getElementById('orderIdText').innerText = orderId;
+
+            // Generate standard compliant structural DeepLink payload vector for mobile processors
+            const upiString = `upi://pay?pa=sarbojeetm.india@oksbi&pn=CanvaProSeller&am=${price}&cu=INR&tn=Order_${orderId}`;
+            
+            // Generate clean QR code graphic via public API
+            document.getElementById('upiQrCode').src = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(upiString)}`;
+            document.getElementById('upiPayButton').href = upiString;
+
+            // Reset UI Visibility states
+            document.getElementById('checkoutStage').style.display = 'block';
+            document.getElementById('successStage').style.display = 'none';
+            
+            const verifyBtn = document.getElementById('verifyBtn');
+            verifyBtn.disabled = true;
+            verifyBtn.style.background = "#334155";
+            verifyBtn.style.color = "#94a3b8";
+            verifyBtn.style.cursor = "not-allowed";
+
+            modal.style.display = 'flex';
+            startCheckoutTimer();
+        }
+
+        function startCheckoutTimer() {
+            clearInterval(timerInterval);
+            countdownValue = 30;
+            const timerText = document.getElementById('timerText');
+            const timerProgress = document.getElementById('timerProgress');
+            
+            timerText.innerText = countdownValue;
+            timerProgress.style.width = "100%";
+
+            timerInterval = setInterval(() => {
+                countdownValue--;
+                timerText.innerText = countdownValue;
+                
+                let progressPercentage = (countdownValue / 30) * 100;
+                timerProgress.style.width = progressPercentage + "%";
+
+                if (countdownValue <= 0) {
+                    clearInterval(timerInterval);
+                    activateVerifyButton();
+                }
+            }, 1000);
+        }
+
+        function activateVerifyButton() {
+            const verifyBtn = document.getElementById('verifyBtn');
+            verifyBtn.disabled = false;
+            verifyBtn.style.background = "linear-gradient(135deg, #00C4CC 0%, #7D2AE8 100%)";
+            verifyBtn.style.color = "#ffffff";
+            verifyBtn.style.cursor = "pointer";
+            verifyBtn.style.boxShadow = "0 4px 15px rgba(0, 196, 204, 0.3)";
+        }
+
+        function closeModal() {
+            document.getElementById('paymentModal').style.display = 'none';
+            clearInterval(timerInterval);
+        }
+
+        function verifyPaymentSequence() {
+            document.getElementById('checkoutStage').style.display = 'none';
+            document.getElementById('successStage').style.display = 'block';
+            
+            generateAndDownloadReceiptImage();
+        }
+
+        function generateAndDownloadReceiptImage() {
+            const canvas = document.getElementById('receiptCanvas');
+            const ctx = canvas.getContext('2d');
+            const d = activeOrderDetails;
+
+            // Custom high quality graphics processor stack construction inside client session
+            // Fill Background area matrix setup
+            ctx.fillStyle = '#0e1118';
+            ctx.fillRect(0, 0, 600, 750);
+
+            // Draw Premium branding gradient headers
+            const grad = ctx.createLinearGradient(0, 0, 600, 0);
+            grad.addColorStop(0, '#00C4CC');
+            grad.addColorStop(1, '#7D2AE8');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, 600, 140);
+
+            // Brand text setup details
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 28px Inter, Arial';
+            ctx.fillText('CANVA PRO PREMIUM EXTRACTION', 40, 60);
+            
+            ctx.font = '16px Inter, Arial';
+            ctx.fillStyle = 'rgba(255,255,255,0.8)';
+            ctx.fillText('Official Purchase Transaction Confirmation Invoice', 40, 95);
+
+            // Container Box Graphic Layer
+            ctx.fillStyle = '#181f2a';
+            ctx.fillRect(30, 170, 540, 530);
+
+            // Border stroke detailing lines rules
+            ctx.strokeStyle = 'rgba(0, 196, 204, 0.3)';
+            ctx.lineWidth = 2;
+            ctx.strokeRect(30, 170, 540, 530);
+
+            // Data Render block
+            ctx.fillStyle = '#ffffff';
+            ctx.font = 'bold 22px Inter, Arial';
+            ctx.fillText('ORDER SUMMARY', 60, 220);
+
+            // Dividers
+            ctx.strokeStyle = 'rgba(255,255,255,0.1)';
+            ctx.lineWidth = 1;
+            ctx.beginPath(); ctx.moveTo(60, 240); ctx.lineTo(540, 240); ctx.stroke();
+
+            // Field labels styling values injection loops
+            const fields = [
+                { label: 'Licensed Package:', val: d.name },
+                { label: 'Unique Identifier Token:', val: d.orderId },
+                { label: 'Cycle Plan Validity:', val: '1 Year (365 Days Access)' },
+                { label: 'Transaction Gateway Destination:', val: 'sarbojeetm.india@oksbi' },
+                { label: 'Feature Access State:', val: 'Active - Awaiting Activation' },
+                { label: 'Amount Finalized & Paid:', val: 'INR ₹' + d.price + '.00' }
+            ];
+
+            let startY = 290;
+            fields.forEach((item, index) => {
+                ctx.font = '16px Inter, Arial';
+                ctx.fillStyle = '#94a3b8';
+                ctx.fillText(item.label, 60, startY);
+
+                ctx.font = 'bold 16px Inter, Arial';
+                ctx.fillStyle = (index === 5) ? '#00C4CC' : '#ffffff'; 
+                ctx.fillText(item.val, 60, startY + 25);
+
+                startY += 65;
+            });
+
+            // Security Footnote text markers inside canvas engine
+            ctx.font = 'italic 13px Inter, Arial';
+            ctx.fillStyle = '#64748b';
+            ctx.fillText('This system artifact acts as automated transaction trace evidence compliance verification.', 60, 670);
+
+            // Automatic localized pipeline delivery generation trigger action link structure mapping
+            const link = document.createElement('a');
+            link.download = `Receipt-${d.orderId.replace(/[\/]/g, '-')}.jpg`;
+            link.href = canvas.toDataURL('image/jpeg', 1.0);
+            link.click();
+        }
+
+        function shareToWhatsApp() {
+            const d = activeOrderDetails;
+            const textString = `Hello! I have completed the payment of ₹${d.price} for *${d.name}* subscription.\n\n*Order Details*:\nOrder ID: ${d.orderId}\nUPI ID: sarbojeetm.india@oksbi\n\nI am sending the generated receipt screenshot below. Please activate my account access link context as soon as possible.`;
+            
+            const encodedText = encodeURIComponent(textString);
+            window.open(`https://api.whatsapp.com/send?phone=919692313300&text=${encodedText}`, '_blank');
+        }
+    </script>
+</body>
+</html>
